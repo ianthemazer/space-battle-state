@@ -1,0 +1,102 @@
+/* Palette taken from the "Cyberpunk 2077 rebuild" VS Code theme */
+:root {
+  --bg: #101116;
+  --bg-deep: #0c0c11;
+  --panel: #002015;
+  --text: #00d4b1;
+  --text-dim: #059797;
+  --green: #00ad6b;
+  --green-bright: #00ff9c;
+  --focus: #00d482;
+  --cyan: #08e1d7;
+  --blue: #00a2ff;
+  --yellow: #d0f30c;
+  --red: #ff0000;
+  --magenta: #e215d4;
+  --button-text: #011c27;
+
+  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+  color: var(--text);
+  background: var(--bg);
+  min-height: 100vh;
+}
+
+body {
+  margin: 0;
+  /* faint scanlines */
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent 0 3px,
+    rgba(0, 212, 177, 0.03) 3px 4px
+  );
+}
+
+.battle { max-width: 680px; margin: 0 auto; padding: 2.5rem 1rem; text-align: center; }
+
+h1 {
+  margin-bottom: 0.25rem;
+  color: var(--yellow);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  text-shadow: 0 0 8px rgba(208, 243, 12, 0.5), 2px 2px 0 var(--magenta);
+}
+.subtitle { color: var(--text-dim); margin-top: 0; letter-spacing: 0.05em; }
+
+.ships { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 2rem 0 1rem; }
+
+/* angled-corner panels */
+.ship {
+  background: var(--bg-deep);
+  border: 1px solid var(--text-dim);
+  border-left: 4px solid var(--cyan);
+  padding: 1rem;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+}
+.ship h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  color: var(--cyan);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.ship p { margin: 0.6rem 0 0; }
+
+.bar { height: 12px; background: var(--panel); border: 1px solid var(--text-dim); }
+.bar-fill { height: 100%; transition: width 0.3s ease; }
+.bar-fill.high { background: var(--green-bright); box-shadow: 0 0 8px var(--green-bright); }
+.bar-fill.mid { background: var(--yellow); box-shadow: 0 0 8px var(--yellow); }
+.bar-fill.low { background: var(--red); box-shadow: 0 0 8px var(--red); }
+
+.round-log { color: var(--text); }
+.round-log strong { color: var(--yellow); }
+
+.outcome {
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 0.75rem;
+  border: 1px solid currentColor;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.outcome.win { color: var(--green-bright); background: rgba(0, 255, 156, 0.08); }
+.outcome.lose { color: var(--red); background: rgba(255, 0, 0, 0.08); }
+.outcome.draw { color: var(--yellow); background: rgba(208, 243, 12, 0.08); }
+
+.controls { margin-top: 1.5rem; }
+.controls button {
+  font-family: inherit;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  padding: 0.75rem 2.5rem;
+  border: none;
+  background: var(--green);
+  color: var(--button-text);
+  cursor: pointer;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  transition: background 0.15s, box-shadow 0.15s;
+}
+.controls button:hover { background: var(--green-bright); }
+/* clip-path hides outlines, so mark keyboard focus with a color change */
+.controls button:focus-visible { outline: none; background: var(--yellow); }
