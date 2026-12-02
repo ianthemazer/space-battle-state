@@ -5,12 +5,10 @@ import GameOutcome from './GameOutcome.jsx';
 
 const INITIAL_HEALTH = 100;
 
-// Random integer in [min, max], inclusive.
 function randomDamage(min, max) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
-// Work out the game status from the two health values.
 function getStatus(playerHealth, enemyHealth) {
   if (playerHealth === 0 && enemyHealth === 0) return 'draw';
   if (enemyHealth === 0) return 'win';
@@ -18,11 +16,7 @@ function getStatus(playerHealth, enemyHealth) {
   return 'playing';
 }
 
-/**
- * Parent component: owns ALL the game state and passes it down to
- * the child components as props. Children never change state directly;
- * they call the handler functions passed to them.
- */
+
 export default function SpaceBattle({ minDamage = 5, maxDamage = 20 }) {
   const [playerHealth, setPlayerHealth] = useState(INITIAL_HEALTH);
   const [enemyHealth, setEnemyHealth] = useState(INITIAL_HEALTH);
@@ -33,8 +27,6 @@ export default function SpaceBattle({ minDamage = 5, maxDamage = 20 }) {
     const damageToEnemy = randomDamage(minDamage, maxDamage);
     const damageToPlayer = randomDamage(minDamage, maxDamage);
 
-    // Compute the new values first, so we can use them to decide the
-    // status in this same click (state setters don't update immediately).
     const newPlayerHealth = Math.max(playerHealth - damageToPlayer, 0);
     const newEnemyHealth = Math.max(enemyHealth - damageToEnemy, 0);
 

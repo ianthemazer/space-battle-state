@@ -1,4 +1,3 @@
-/* Palette taken from the "Cyberpunk 2077 rebuild" VS Code theme */
 :root {
   --bg: #101116;
   --bg-deep: #0c0c11;
@@ -23,7 +22,6 @@
 
 body {
   margin: 0;
-  /* faint scanlines */
   background-image: repeating-linear-gradient(
     0deg,
     transparent 0 3px,
@@ -44,7 +42,6 @@ h1 {
 
 .ships { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 2rem 0 1rem; }
 
-/* angled-corner panels */
 .ship {
   background: var(--bg-deep);
   border: 1px solid var(--text-dim);
@@ -98,5 +95,4 @@ h1 {
   transition: background 0.15s, box-shadow 0.15s;
 }
 .controls button:hover { background: var(--green-bright); }
-/* clip-path hides outlines, so mark keyboard focus with a color change */
 .controls button:focus-visible { outline: none; background: var(--yellow); }
